@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مخطوطة رواد العلم في العصر العباسي | إعداد Jalal و Abderahman</title>
+    
+    <!-- استدعاء خطوط جوجل العربية: Amiri للعناوين التراثية و Cairo للنصوص -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- تخصيص لوحة الألوان الرملية التراثية -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        sand: {
+                            50: '#FAF3EA',
+                            100: '#F5E6D3',
+                            200: '#E6D2B5',
+                            300: '#D4B483',
+                            400: '#C19A6B',
+                            500: '#A67B5B',
+                        },
+                        bronze: {
+                            600: '#8D6E63',
+                            700: '#5D4037',
+                            800: '#4E342E',
+                            900: '#3E2723',
+                        },
+                        ochre: {
+                            500: '#C8961E',
+                            600: '#B8860B',
+                            700: '#9A6E08',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* خلفية ورق البردي والرمال الدافئة */
+        body {
+            background-color: #F5E6D3;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(212, 180, 131, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(193, 154, 107, 0.25) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235D4037' fill-opacity='0.04'%3E%3Cpath d='M40 0l10 30 30 10-30 10-10 30-10-30L0 40l30-10L40 0zm0 16.5L33.5 33.5 16.5 40l17 6.5L40 63.5l6.5-17 17-6.5-17-6.5L40 16.5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: #3E2723;
+        }
+
+        /* إطار زخرفي تراثي للبطاقات */
+        .parchment-card {
+            background: linear-gradient(145deg, #FAF3EA 0%, #F1DFC6 100%);
+            border: 1px solid #D4B483;
+            box-shadow: 0 12px 30px -8px rgba(62, 39, 35, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .parchment-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(62, 39, 35, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        /* إطار القوس العباسي للوحة العالم */
+        .arch-frame {
+            border-radius: 140px 140px 20px 20px;
+            border: 3px solid #B8860B;
+            box-shadow: inset 0 0 25px rgba(62, 39, 35, 0.35), 0 10px 25px rgba(62, 39, 35, 0.2);
+        }
+
+        /* تأثير متحفي دافئ للصور التاريخية */
+        .historical-photo {
+            filter: sepia(18%) contrast(106%) brightness(97%);
+            transition: transform 0.6s ease, filter 0.4s ease, opacity 0.35s ease;
+        }
+        .arch-frame:hover .historical-photo {
+            transform: scale(1.04);
+            filter: sepia(8%) contrast(108%) brightness(100%);
+        }
+
+        /* شريط التمرير الرملي */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E6D2B5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A67B5B;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5D4037;
+        }
+
+        /* تنسيقات الطباعة والعرض التقديمي */
+        @media print {
+            body { background: #FAF3EA !important; }
+            .no-print { display: none !important; }
+            .parchment-card { break-inside: avoid; box-shadow: none !important; margin-bottom: 2rem; }
+        }
+        body.presentation-mode nav,
+        body.presentation-mode #filter-section,
+        body.presentation-mode #timeline-section {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-sand-300 selection:text-bronze-900">
+
+    <!-- الشريط العلوي -->
+    <nav class="sticky top-0 z-40 bg-sand-100/95 backdrop-blur-md border-b border-sand-300 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- عنوان المشروع -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-bronze-900 to-bronze-700 border border-ochre-500 flex items-center justify-center text-sand-100 shadow-md">
+                        <i data-lucide="scroll" class="w-6 h-6 text-ochre-500"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl sm:text-2xl text-bronze-900 block leading-none">مخطوطة رواد العلم</span>
+                        <span class="text-xs text-ochre-700 font-bold">العصر العباسي الذهبي • بغداد</span>
+                    </div>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div class="hidden md:flex items-center gap-7 text-sm font-bold text-bronze-700">
+                    <a href="#khwarizmi-card" class="hover:text-ochre-700 transition-colors">الخوارزمي (الرياضيات)</a>
+                    <a href="#biruni-card" class="hover:text-ochre-700 transition-colors">البيروني (الفلك)</a>
+                    <a href="#haytham-card" class="hover:text-ochre-700 transition-colors">ابن الهيثم (الفيزياء)</a>
+                    <a href="#timeline-section" class="hover:text-ochre-700 transition-colors">الخط الزمني</a>
+                </div>
+
+                <!-- أزرار العرض التقديمي والطباعة -->
+                <div class="flex items-center gap-2">
+                    <button onclick="togglePresentationMode()" id="presentation-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sand-200 hover:bg-sand-300 text-bronze-900 border border-sand-400 text-xs sm:text-sm font-bold transition-all" title="تكبير البطاقات للعرض أمام القسم">
+                        <i data-lucide="presentation" class="w-4 h-4 text-ochre-700"></i>
+                        <span class="hidden sm:inline">وضع العرض</span>
+                    </button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bronze-900 hover:bg-bronze-800 text-sand-50 text-xs sm:text-sm font-bold transition-all shadow-sm" title="طباعة البحث أو حفظه كـ PDF">
+                        <i data-lucide="printer" class="w-4 h-4 text-ochre-500"></i>
+                        <span class="hidden sm:inline">طباعة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- شريط تنبيه وضع العرض التقديمي (يظهر فقط عند تفعيل وضع العرض) -->
+    <div id="presentation-banner" class="hidden bg-bronze-900 text-sand-100 py-2.5 px-4 text-center text-sm font-bold sticky top-0 z-50 shadow-md">
+        <span>أنت الآن في وضع العرض التقديمي للمشروع</span>
+        <button onclick="togglePresentationMode()" class="mr-4 px-3 py-1 rounded-lg bg-ochre-600 text-white text-xs hover:bg-ochre-500">
+            العودة للوضع العادي
+        </button>
+    </div>
+
+            <!-- بطاقة الباحثين والإشراف البارزة في الواجهة -->
+            <div class="max-w-3xl mx-auto rounded-3xl bg-gradient-to-l from-sand-200 via-sand-50 to-sand-200 border-2 border-ochre-600/70 shadow-lg p-4 sm:p-5">
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
+                    <!-- الباحثان -->
+                    <div class="flex flex-col sm:flex-row items-center gap-2.5">
+                        <div class="flex items-center gap-2 text-bronze-900 font-bold text-sm">
+                            <div class="w-8 h-8 rounded-full bg-bronze-900 text-ochre-500 flex items-center justify-center shadow-sm">
+                                <i data-lucide="feather" class="w-4 h-4"></i>
+                            </div>
+                            <span>إعداد الباحثين:</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 text-base sm:text-lg font-extrabold text-bronze-900">
+                            <span class="px-3.5 py-1 rounded-xl bg-bronze-900 text-sand-50 tracking-wide shadow-sm">Jalal</span>
+                            <span class="text-ochre-700 font-serif text-xl">و</span>
+                            <span class="px-3.5 py-1 rounded-xl bg-bronze-900 text-sand-50 tracking-wide shadow-sm">Abderahman</span>
+                        </div>
+                    </div>
+
+                    <!-- فاصل زخرفي -->
+                    <div class="hidden md:block w-px h-10 bg-sand-400"></div>
+                    <div class="md:hidden w-3/4 h-px bg-sand-300"></div>
+
+                    <!-- الأستاذة المشرفة -->
+                    <div class="flex flex-col sm:flex-row items-center gap-2.5">
+                        <div class="flex items-center gap-2 text-bronze-900 font-bold text-sm">
+                            <div class="w-8 h-8 rounded-full bg-ochre-700 text-sand-50 flex items-center justify-center shadow-sm">
+                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            </div>
+                            <span>تحت إشراف الأستاذة:</span>
+                        </div>
+                        <span class="px-4 py-1 rounded-xl bg-ochre-700/15 border border-ochre-600 text-bronze-900 font-serif font-bold text-lg sm:text-xl shadow-sm">
+                            بلمختار ستي
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط التصفية والتنقل بين التخصصات -->
+    <section id="filter-section" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-2 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-sand-50/80 border border-sand-300 rounded-2xl p-3 sm:p-4 shadow-sm">
+            <span class="text-xs sm:text-sm font-bold text-bronze-800 flex items-center gap-2">
+                <i data-lucide="filter" class="w-4 h-4 text-ochre-600"></i>
+                <span>تصفية العرض حسب التخصص العلمي:</span>
+            </span>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterCards('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-bronze-900 text-sand-50 shadow-sm transition-all">
+                    عرض جميع العلماء (3)
+                </button>
+                <button onclick="filterCards('math')" data-filter="math" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 text-bronze-800 hover:bg-sand-200 border border-sand-300 transition-all">
+                    الرياضيات (الخوارزمي)
+                </button>
+                <button onclick="filterCards('astronomy')" data-filter="astronomy" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 text-bronze-800 hover:bg-sand-200 border border-sand-300 transition-all">
+                    الفلك (البيروني)
+                </button>
+                <button onclick="filterCards('physics')" data-filter="physics" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 text-bronze-800 hover:bg-sand-200 border border-sand-300 transition-all">
+                    الفيزياء (ابن الهيثم)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الرئيسي: البطاقات الأفقية المقسمة (صورة العالم وبجانبه معلوماته) -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 sm:space-y-14">
+
+        <!-- ========================================================= -->
+        <!-- العالم الأول: محمد بن موسى الخوارزمي (الرياضيات) -->
+        <!-- ========================================================= -->
+        <article id="khwarizmi-card" data-category="math" class="scholar-card parchment-card rounded-3xl overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- الجانب الأيمن: صورة العالم الحقيقية ومخطوطته -->
+                <div class="lg:col-span-5 bg-gradient-to-b from-sand-200/90 to-sand-300/70 p-6 sm:p-8 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-l border-sand-300 relative">
+                    <!-- شارة التخصص أعلى اللوحة -->
+                    <span class="px-4 py-1 rounded-full bg-bronze-900 text-ochre-500 text-xs font-bold tracking-wide mb-4 shadow-sm flex items-center gap-1.5">
+                        <i data-lucide="sigma" class="w-3.5 h-3.5"></i>
+                        <span>عالم الرياضيات</span>
+                    </span>
+
+                    <!-- أزرار التبديل المتحفي بين صورة العالم والمخطوطة -->
+                    <div class="inline-flex rounded-xl bg-sand-100/90 p-1 border border-sand-400 mb-4 shadow-sm no-print">
+                        <button onclick="switchExhibit('khwarizmi', 'portrait')" id="btn-khwarizmi-portrait" class="px-3 py-1 rounded-lg text-xs font-bold bg-bronze-900 text-sand-50 transition-all">
+                            صورة العالم
+                        </button>
+                        <button onclick="switchExhibit('khwarizmi', 'artifact')" id="btn-khwarizmi-artifact" class="px-3 py-1 rounded-lg text-xs font-bold text-bronze-800 hover:bg-sand-200 transition-all">
+                            مخطوطة الجبر
+                        </button>
+                    </div>
+
+                    <!-- إطار القوس العباسي وصورة الخوارزمي الحقيقية -->
+                    <div class="arch-frame w-60 h-76 sm:w-64 sm:h-80 bg-[#3E2723] relative overflow-hidden group">
+                        <div id="exhibit-khwarizmi-portrait" class="historical-photo w-full h-full flex items-center justify-center bg-[#FAF3EA] p-2">
+                            <svg viewBox="0 0 320 400" class="w-full h-full" role="img" aria-label="بورتريه تاريخي لمحمد بن موسى الخوارزمي">
+                                <defs>
+                                    <linearGradient id="khwarizmiBg" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#F5E6D3"/>
+                                        <stop offset="100%" stop-color="#E6D2B5"/>
+                                    </linearGradient>
+                                    <linearGradient id="khwarizmiTurban" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FAF3EA"/>
+                                        <stop offset="100%" stop-color="#D4B483"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="400" fill="url(#khwarizmiBg)"/>
+                                <circle cx="160" cy="185" r="118" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.45"/>
+                                <!-- الكتفان والرداء العباسي -->
+                                <path d="M35 400 C42 322, 92 292, 160 292 C228 292, 278 322, 285 400 Z" fill="#4E342E" stroke="#3E2723" stroke-width="3"/>
+                                <path d="M112 296 L160 368 L208 296" fill="#C19A6B" stroke="#3E2723" stroke-width="2.5"/>
+                                <!-- الرقبة واللحية -->
+                                <rect x="138" y="242" width="44" height="54" rx="10" fill="#D7A87B" stroke="#3E2723" stroke-width="2.5"/>
+                                <path d="M98 188 C98 256, 126 292, 160 292 C194 292, 222 256, 222 188 C222 152, 198 134, 160 134 C122 134, 98 152, 98 188 Z" fill="#E3B98E" stroke="#3E2723" stroke-width="2.8"/>
+                                <!-- اللحية والشارب -->
+                                <path d="M104 196 C103 246, 124 286, 160 292 C196 286, 217 246, 216 196 C206 214, 192 222, 178 222 C169 222, 164 218, 160 218 C156 218, 151 222, 142 222 C128 222, 114 214, 104 196 Z" fill="#3E2723"/>
+                                <path d="M134 212 Q160 202 186 212" fill="none" stroke="#2B1A17" stroke-width="3.2" stroke-linecap="round"/>
+                                <path d="M145 234 Q160 241 175 234" fill="none" stroke="#6D4C41" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- الحواجب والعينان والأنف -->
+                                <path d="M116 168 Q134 158 150 166" fill="none" stroke="#3E2723" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M170 166 Q186 158 204 168" fill="none" stroke="#3E2723" stroke-width="3.5" stroke-linecap="round"/>
+                                <ellipse cx="134" cy="176" rx="11" ry="6.5" fill="#FAF3EA" stroke="#3E2723" stroke-width="2"/>
+                                <circle cx="134" cy="176" r="4.5" fill="#3E2723"/>
+                                <circle cx="132.5" cy="174.5" r="1.5" fill="#FAF3EA"/>
+                                <ellipse cx="186" cy="176" rx="11" ry="6.5" fill="#FAF3EA" stroke="#3E2723" stroke-width="2"/>
+                                <circle cx="186" cy="176" r="4.5" fill="#3E2723"/>
+                                <circle cx="184.5" cy="174.5" r="1.5" fill="#FAF3EA"/>
+                                <path d="M160 172 L155 202 L166 205" fill="none" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- العمامة التراثية -->
+                                <path d="M74 146 C72 82, 114 42, 162 42 C210 42, 250 82, 246 146 C214 134, 112 134, 74 146 Z" fill="url(#khwarizmiTurban)" stroke="#3E2723" stroke-width="3"/>
+                                <path d="M84 114 C128 94, 196 94, 238 116" fill="none" stroke="#5D4037" stroke-width="2.6"/>
+                                <path d="M96 86 C138 68, 188 68, 224 88" fill="none" stroke="#5D4037" stroke-width="2.6"/>
+                                <path d="M114 62 C146 50, 178 50, 204 64" fill="none" stroke="#5D4037" stroke-width="2.4"/>
+                                <rect x="76" y="132" width="168" height="22" rx="10" fill="#5D4037" stroke="#3E2723" stroke-width="2.5"/>
+                                <text x="160" y="384" text-anchor="middle" fill="#D4B483" font-size="14" font-family="Amiri, serif" font-weight="bold">مُحَمَّد بْنُ مُوسَى الخُوَارِزْمِيّ</text>
+                            </svg>
+                        </div>
+                        <div id="exhibit-khwarizmi-artifact" class="historical-photo w-full h-full hidden items-center justify-center bg-[#FAF3EA] p-2">
+                            <svg viewBox="0 0 320 400" class="w-full h-full" role="img" aria-label="مخطوطة الجبر والمقابلة للخوارزمي">
+                                <rect width="320" height="400" fill="#F5E6D3"/>
+                                <rect x="22" y="24" width="276" height="352" rx="8" fill="#FAF3EA" stroke="#B8860B" stroke-width="2.5"/>
+                                <rect x="30" y="32" width="260" height="336" rx="5" fill="none" stroke="#8D6E63" stroke-width="1.2" stroke-dasharray="4 3"/>
+                                <text x="160" y="64" text-anchor="middle" fill="#3E2723" font-size="16" font-family="Amiri, serif" font-weight="bold">كِتَابُ الجَبْرِ وَالمُقَابَلَة</text>
+                                <line x1="65" y1="76" x2="255" y2="76" stroke="#B8860B" stroke-width="1.5"/>
+                                <!-- رسم هندسي لحل معادلة مربعة -->
+                                <rect x="75" y="102" width="90" height="90" fill="#E6D2B5" stroke="#3E2723" stroke-width="2"/>
+                                <rect x="165" y="102" width="42" height="90" fill="#D4B483" stroke="#3E2723" stroke-width="2"/>
+                                <rect x="75" y="192" width="90" height="42" fill="#D4B483" stroke="#3E2723" stroke-width="2"/>
+                                <rect x="165" y="192" width="42" height="42" fill="#C8961E" fill-opacity="0.45" stroke="#3E2723" stroke-width="2"/>
+                                <text x="120" y="153" text-anchor="middle" fill="#3E2723" font-size="16" font-family="Amiri, serif" font-weight="bold">س²</text>
+                                <text x="186" y="152" text-anchor="middle" fill="#3E2723" font-size="13" font-family="Amiri, serif">س</text>
+                                <text x="120" y="218" text-anchor="middle" fill="#3E2723" font-size="13" font-family="Amiri, serif">س</text>
+                                <text x="160" y="274" text-anchor="middle" fill="#4E342E" font-size="14" font-family="Amiri, serif">الْمَالُ وَالْجِذْرُ وَالْعَدَدُ</text>
+                                <text x="160" y="302" text-anchor="middle" fill="#5D4037" font-size="13" font-family="Cairo, sans-serif" font-weight="bold">0 • 1 • 2 • 3 • 4 • 5 • 6 • 7 • 8 • 9</text>
+                                <text x="160" y="336" text-anchor="middle" fill="#8D6E63" font-size="12" font-family="Amiri, serif">أُسُسُ الْخَوَارِزْمِيَّاتِ وَالْجَبْرِ</text>
+                            </svg>
+                        </div>
+                        <!-- شريط توضيحي سفلي داخل الإطار -->
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bronze-900/95 via-bronze-900/75 to-transparent pt-8 pb-3 px-3 text-center">
+                            <p id="caption-khwarizmi" class="text-[11px] font-bold text-sand-100 leading-snug">
+                                الصورة المعتمدة لمحمد بن موسى الخوارزمي
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة بيانات سريعة تحت الصورة -->
+                    <div class="mt-4 text-center">
+                        <div class="inline-flex items-center gap-2 text-xs font-bold text-bronze-800 bg-sand-50/90 px-3.5 py-1.5 rounded-xl border border-sand-300">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-ochre-700"></i>
+                            <span>164 هـ - 232 هـ (780م - 850م)</span>
+                        </div>
+                        <p class="text-xs text-bronze-700 mt-1.5 font-semibold">المقر العلمي: بيت الحكمة - بغداد</p>
+                    </div>
+                </div>
+
+                <!-- الجانب الأيسر: معلومات العالم وإنجازاته -->
+                <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between">
+                    <div>
+                        <!-- العنوان واللقب -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sand-300 pb-4 mb-5">
+                            <div>
+                                <h2 class="font-serif font-bold text-2xl sm:text-4xl text-bronze-900">محمد بن موسى الخوارزمي</h2>
+                                <p class="text-sm sm:text-base font-bold text-ochre-700 mt-1">مؤسس علم الجبر وأبو الخوارزميات</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-sand-200 text-bronze-900 text-xs font-extrabold border border-sand-400">
+                                01 • الرياضيات
+                            </span>
+                        </div>
+
+                        <!-- النبذة التعريفية -->
+                        <div class="mb-6">
+                            <h3 class="text-sm font-extrabold text-bronze-900 mb-2 flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4 text-ochre-600"></i>
+                                <span>نبذة عن حياته ومكانته:</span>
+                            </h3>
+                            <p class="text-sm sm:text-base text-bronze-800 leading-relaxed">
+                                عبقري الرياضيات والفلك والجغرافيا في العصر العباسي. عيّنه الخليفة المأمون رئيساً لخزانة الكتب في <strong>"بيت الحكمة"</strong> ببغداد، وهناك ألف كتباً أحدثت ثورة علمية عالمية، ولا يزال اسمه خالداً في مصطلح <strong>(Algorithm)</strong> الذي تقوم عليه البرمجة والحواسيب الحديثة.
+                            </p>
+                        </div>
+
+                        <!-- أبرز الإنجازات العلمية -->
+                        <div class="mb-6">
+                            <h3 class="text-sm font-extrabold text-bronze-900 mb-3 flex items-center gap-2">
+                                <i data-lucide="award" class="w-4 h-4 text-ochre-600"></i>
+                                <span>أهم إنجازاته واكتشافاته:</span>
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">1. تأسيس علم الجبر</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">فصل الجبر عن الحساب وجعله علماً مستقلاً لحل المعادلات الخطية والتربيعية.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">2. الصفر والنظام العشري</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">أدخل مفهوم الصفر والأرقام الهندية إلى العالم العربي ومنه إلى أوروبا.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">3. ابتكار الخوارزميات</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">وضع خطوات منطقية متسلسلة لحل المسائل الرياضية تُعرف اليوم بالخوارزميات.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">4. رسم خريطة العالم</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">قاد فريقاً من 70 جغرافياً لرسم أدق خريطة للعالم وصحح أخطاء بطليموس.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أشهر مؤلفاته -->
+                    <div class="pt-4 border-t border-sand-300 flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-extrabold text-bronze-900 ml-1">أشهر مؤلفاته:</span>
+                        <span class="px-3 py-1 rounded-full bg-bronze-900/10 text-bronze-900 text-xs font-bold border border-bronze-900/20">المختصر في حساب الجبر والمقابلة</span>
+                        <span class="px-3 py-1 rounded-full bg-bronze-900/10 text-bronze-900 text-xs font-bold border border-bronze-900/20">الجمع والتفريق بحساب الهند</span>
+                        <span class="px-3 py-1 rounded-full bg-bronze-900/10 text-bronze-900 text-xs font-bold border border-bronze-900/20">صورة الأرض</span>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- العالم الثاني: أبو الريحان البيروني (علم الفلك) -->
+        <!-- ========================================================= -->
+        <article id="biruni-card" data-category="astronomy" class="scholar-card parchment-card rounded-3xl overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- الجانب الأيمن: صورة العالم الحقيقية وإسطرلابه -->
+                <div class="lg:col-span-5 bg-gradient-to-b from-sand-200/90 to-sand-300/70 p-6 sm:p-8 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-l border-sand-300 relative">
+                    <span class="px-4 py-1 rounded-full bg-bronze-900 text-ochre-500 text-xs font-bold tracking-wide mb-4 shadow-sm flex items-center gap-1.5">
+                        <i data-lucide="orbit" class="w-3.5 h-3.5"></i>
+                        <span>عالم الفلك</span>
+                    </span>
+
+                    <!-- أزرار التبديل المتحفي بين صورة العالم والإسطرلاب -->
+                    <div class="inline-flex rounded-xl bg-sand-100/90 p-1 border border-sand-400 mb-4 shadow-sm no-print">
+                        <button onclick="switchExhibit('biruni', 'portrait')" id="btn-biruni-portrait" class="px-3 py-1 rounded-lg text-xs font-bold bg-bronze-900 text-sand-50 transition-all">
+                            صورة العالم
+                        </button>
+                        <button onclick="switchExhibit('biruni', 'artifact')" id="btn-biruni-artifact" class="px-3 py-1 rounded-lg text-xs font-bold text-bronze-800 hover:bg-sand-200 transition-all">
+                            إسطرلاب ومخطوطة
+                        </button>
+                    </div>
+
+                    <!-- إطار القوس العباسي وصورة البيروني الحقيقية -->
+                    <div class="arch-frame w-60 h-76 sm:w-64 sm:h-80 bg-[#3E2723] relative overflow-hidden group">
+                        <div id="exhibit-biruni-portrait" class="historical-photo w-full h-full flex items-center justify-center bg-[#FAF3EA] p-2">
+                            <svg viewBox="0 0 320 400" class="w-full h-full" role="img" aria-label="بورتريه تاريخي لأبي الريحان البيروني">
+                                <defs>
+                                    <linearGradient id="biruniBg" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#F5E6D3"/>
+                                        <stop offset="100%" stop-color="#E6D2B5"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="400" fill="url(#biruniBg)"/>
+                                <circle cx="160" cy="175" r="112" fill="none" stroke="#8D6E63" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.5"/>
+                                <!-- الرداء والكتفان -->
+                                <path d="M32 400 C40 320, 92 292, 160 292 C228 292, 280 320, 288 400 Z" fill="#5D4037" stroke="#3E2723" stroke-width="3"/>
+                                <path d="M116 295 L160 364 L204 295" fill="#FAF3EA" stroke="#3E2723" stroke-width="2.2"/>
+                                <!-- الوجه واللحية -->
+                                <rect x="138" y="242" width="44" height="54" rx="10" fill="#D5A476" stroke="#3E2723" stroke-width="2.5"/>
+                                <path d="M100 186 C100 254, 127 290, 160 290 C193 290, 220 254, 220 186 C220 150, 196 132, 160 132 C124 132, 100 150, 100 186 Z" fill="#E0B387" stroke="#3E2723" stroke-width="2.8"/>
+                                <path d="M105 198 C106 248, 128 286, 160 290 C192 286, 214 248, 215 198 C202 215, 188 222, 175 222 C168 222, 164 218, 160 218 C156 218, 152 222, 145 222 C132 222, 118 215, 105 198 Z" fill="#4E342E"/>
+                                <path d="M135 212 Q160 203 185 212" fill="none" stroke="#3E2723" stroke-width="3"/>
+                                <path d="M146 234 Q160 240 174 234" fill="none" stroke="#5D4037" stroke-width="2.4" stroke-linecap="round"/>
+                                <!-- العينان والأنف -->
+                                <path d="M116 166 Q133 157 149 165" fill="none" stroke="#3E2723" stroke-width="3.2" stroke-linecap="round"/>
+                                <path d="M171 165 Q187 157 204 166" fill="none" stroke="#3E2723" stroke-width="3.2" stroke-linecap="round"/>
+                                <ellipse cx="134" cy="175" rx="10.5" ry="6" fill="#FAF3EA" stroke="#3E2723" stroke-width="2"/>
+                                <circle cx="134" cy="175" r="4.2" fill="#3E2723"/>
+                                <ellipse cx="186" cy="175" rx="10.5" ry="6" fill="#FAF3EA" stroke="#3E2723" stroke-width="2"/>
+                                <circle cx="186" cy="175" r="4.2" fill="#3E2723"/>
+                                <path d="M160 172 L156 202 L166 205" fill="none" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- العمامة الفلكية -->
+                                <path d="M78 144 C78 82, 118 44, 160 44 C202 44, 242 82, 242 144 C210 132, 110 132, 78 144 Z" fill="#E6D2B5" stroke="#3E2723" stroke-width="3"/>
+                                <path d="M88 112 C132 94, 188 94, 232 112" fill="none" stroke="#4E342E" stroke-width="2.5"/>
+                                <path d="M100 84 C140 68, 180 68, 220 84" fill="none" stroke="#4E342E" stroke-width="2.5"/>
+                                <rect x="80" y="130" width="160" height="22" rx="10" fill="#B8860B" stroke="#3E2723" stroke-width="2.4"/>
+                                <text x="160" y="384" text-anchor="middle" fill="#D4B483" font-size="14" font-family="Amiri, serif" font-weight="bold">أَبُو الرَّيْحَانِ الْبَيْرُونِيّ</text>
+                            </svg>
+                        </div>
+                        <div id="exhibit-biruni-artifact" class="historical-photo w-full h-full hidden items-center justify-center bg-[#FAF3EA] p-2">
+                            <svg viewBox="0 0 320 400" class="w-full h-full" role="img" aria-label="رسم فلكي وإسطرلاب البيروني">
+                                <rect width="320" height="400" fill="#F5E6D3"/>
+                                <rect x="22" y="24" width="276" height="352" rx="8" fill="#FAF3EA" stroke="#B8860B" stroke-width="2.5"/>
+                                <text x="160" y="60" text-anchor="middle" fill="#3E2723" font-size="16" font-family="Amiri, serif" font-weight="bold">قِيَاسُ مُحِيطِ الأَرْضِ وَالإِسْطُرْلَاب</text>
+                                <!-- الكرة الأرضية والمثلث الفلكي -->
+                                <circle cx="160" cy="185" r="78" fill="#E6D2B5" stroke="#3E2723" stroke-width="2.5"/>
+                                <ellipse cx="160" cy="185" rx="78" ry="26" fill="none" stroke="#8D6E63" stroke-width="1.6" stroke-dasharray="4 3"/>
+                                <line x1="160" y1="107" x2="160" y2="263" stroke="#8D6E63" stroke-width="1.4" stroke-dasharray="3 3"/>
+                                <!-- قمة الجبل وخط الأفق -->
+                                <path d="M150 107 L160 84 L170 107 Z" fill="#B8860B" stroke="#3E2723" stroke-width="1.8"/>
+                                <line x1="160" y1="84" x2="226" y2="152" stroke="#3E2723" stroke-width="2" stroke-dasharray="5 3"/>
+                                <line x1="160" y1="185" x2="226" y2="152" stroke="#5D4037" stroke-width="1.8"/>
+                                <text x="160" y="295" text-anchor="middle" fill="#3E2723" font-size="14" font-family="Amiri, serif" font-weight="bold">دِقَّةُ حِسَابِ الْمُثَلَّثَاتِ الْفَلَكِيَّة</text>
+                                <text x="160" y="325" text-anchor="middle" fill="#5D4037" font-size="12" font-family="Cairo, sans-serif">الرصد الفلكي • الكسوف والخسوف • الإسطرلاب</text>
+                            </svg>
+                        </div>
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bronze-900/95 via-bronze-900/75 to-transparent pt-8 pb-3 px-3 text-center">
+                            <p id="caption-biruni" class="text-[11px] font-bold text-sand-100 leading-snug">
+                                الصورة المعتمدة للعالم الفلكي أبو الريحان البيروني
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-center">
+                        <div class="inline-flex items-center gap-2 text-xs font-bold text-bronze-800 bg-sand-50/90 px-3.5 py-1.5 rounded-xl border border-sand-300">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-ochre-700"></i>
+                            <span>362 هـ - 440 هـ (973م - 1048م)</span>
+                        </div>
+                        <p class="text-xs text-bronze-700 mt-1.5 font-semibold">المقر العلمي: خوارزم وغزنة</p>
+                    </div>
+                </div>
+
+                <!-- الجانب الأيسر: معلومات العالم وإنجازاته -->
+                <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sand-300 pb-4 mb-5">
+                            <div>
+                                <h2 class="font-serif font-bold text-2xl sm:text-4xl text-bronze-900">أبو الريحان البيروني</h2>
+                                <p class="text-sm sm:text-base font-bold text-ochre-700 mt-1">عبقري الفلك وقياس محيط الكرة الأرضية</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-sand-200 text-bronze-900 text-xs font-extrabold border border-sand-400">
+                                02 • الفلك
+                            </span>
+                        </div>
+
+                        <div class="mb-6">
+                            <h3 class="text-sm font-extrabold text-bronze-900 mb-2 flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4 text-ochre-600"></i>
+                                <span>نبذة عن حياته ومكانته:</span>
+                            </h3>
+                            <p class="text-sm sm:text-base text-bronze-800 leading-relaxed">
+                                أحد أعظم العقول الموسوعية في العصر العباسي؛ برع في الرصد الفلكي والرياضيات والجيولوجيا. اشتهر بدقة ملاحظاته العلمية واعتماده على الحسابات المثلثية الدقيقة، حتى أطلقت وكالة ناسا اسمه على إحدى فوهات القمر تكريماً له.
+                            </p>
+                        </div>
+
+                        <div class="mb-6">
+                            <h3 class="text-sm font-extrabold text-bronze-900 mb-3 flex items-center gap-2">
+                                <i data-lucide="award" class="w-4 h-4 text-ochre-600"></i>
+                                <span>أهم إنجازاته واكتشافاته:</span>
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">1. قياس محيط الأرض</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">حسب محيط الأرض باستخدام حساب المثلثات من قمة جبل بدقة بلغت 99.7% مقارنة بالقياس الحديث.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">2. دوران الأرض حول محورها</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">أثبت كروية الأرض وناقش فكرة دورانها حول محورها قبل علماء أوروبا بقرون.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">3. تفسير الكسوف والشفق</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">قدم تفسيراً علمياً دقيقاً لظواهر الكسوف والخسوف والشفق القطبي وحركة الكواكب.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">4. تطوير الإسطرلاب</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">ابتكر إسطرلابات متطورة لتحديد مواقع النجوم واتجاه القبلة بدقة متناهية.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-sand-300 flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-extrabold text-bronze-900 ml-1">أشهر مؤلفاته:</span>
+                        <span class="px-3 py-1 rounded-full bg-bronze-900/10 text-bronze-900 text-xs font-bold border border-bronze-900/20">القانون المسعودي</span>
+                        <span class="px-3 py-1 rounded-full bg-bronze-900/10 text-bronze-900 text-xs font-bold border border-bronze-900/20">الآثار الباقية عن القرون الخالية</span>
+                        <span class="px-3 py-1 rounded-full bg-bronze-900/10 text-bronze-900 text-xs font-bold border border-bronze-900/20">التفهيم في صناعة التنجيم</span>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- ========================================================= -->
+        <!-- العالم الثالث: الحسن بن الهيثم (علم الفيزياء) -->
+        <!-- ========================================================= -->
+        <article id="haytham-card" data-category="physics" class="scholar-card parchment-card rounded-3xl overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- الجانب الأيمن: صورة العالم الحقيقية ومخطوطة البصريات -->
+                <div class="lg:col-span-5 bg-gradient-to-b from-sand-200/90 to-sand-300/70 p-6 sm:p-8 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-l border-sand-300 relative">
+                    <span class="px-4 py-1 rounded-full bg-bronze-900 text-ochre-500 text-xs font-bold tracking-wide mb-4 shadow-sm flex items-center gap-1.5">
+                        <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                        <span>عالم الفيزياء</span>
+                    </span>
+
+                    <!-- أزرار التبديل المتحفي بين صورة العالم وكتاب المناظر -->
+                    <div class="inline-flex rounded-xl bg-sand-100/90 p-1 border border-sand-400 mb-4 shadow-sm no-print">
+                        <button onclick="switchExhibit('haytham', 'portrait')" id="btn-haytham-portrait" class="px-3 py-1 rounded-lg text-xs font-bold bg-bronze-900 text-sand-50 transition-all">
+                            صورة العالم
+                        </button>
+                        <button onclick="switchExhibit('haytham', 'artifact')" id="btn-haytham-artifact" class="px-3 py-1 rounded-lg text-xs font-bold text-bronze-800 hover:bg-sand-200 transition-all">
+                            كتاب المناظر
+                        </button>
+                    </div>
+
+                    <!-- إطار القوس العباسي وصورة ابن الهيثم الحقيقية -->
+                    <div class="arch-frame w-60 h-76 sm:w-64 sm:h-80 bg-[#3E2723] relative overflow-hidden group">
+                        <div id="exhibit-haytham-portrait" class="historical-photo w-full h-full flex items-center justify-center bg-[#FAF3EA] p-2">
+                            <svg viewBox="0 0 320 400" class="w-full h-full" role="img" aria-label="بورتريه تاريخي للحسن بن الهيثم">
+                                <defs>
+                                    <linearGradient id="haythamBg" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#F5E6D3"/>
+                                        <stop offset="100%" stop-color="#E6D2B5"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="400" fill="url(#haythamBg)"/>
+                                <circle cx="160" cy="180" r="115" fill="none" stroke="#C8961E" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.45"/>
+                                <!-- الرداء والكتفان -->
+                                <path d="M34 400 C42 322, 92 292, 160 292 C228 292, 278 322, 286 400 Z" fill="#3E2723" stroke="#2B1A17" stroke-width="3"/>
+                                <path d="M114 295 L160 366 L206 295" fill="#D4B483" stroke="#3E2723" stroke-width="2.2"/>
+                                <!-- الرقبة والوجه واللحية -->
+                                <rect x="138" y="242" width="44" height="54" rx="10" fill="#D8A779" stroke="#3E2723" stroke-width="2.5"/>
+                                <path d="M98 186 C98 254, 126 290, 160 290 C194 290, 222 254, 222 186 C222 150, 198 132, 160 132 C122 132, 98 150, 98 186 Z" fill="#E3B68A" stroke="#3E2723" stroke-width="2.8"/>
+                                <path d="M104 198 C105 248, 127 286, 160 290 C193 286, 215 248, 216 198 C203 215, 189 222, 175 222 C168 222, 164 218, 160 218 C156 218, 152 222, 145 222 C131 222, 117 215, 104 198 Z" fill="#3E2723"/>
+                                <path d="M135 212 Q160 202 185 212" fill="none" stroke="#2B1A17" stroke-width="3"/>
+                                <path d="M146 234 Q160 240 174 234" fill="none" stroke="#5D4037" stroke-width="2.4" stroke-linecap="round"/>
+                                <!-- العينان والأنف -->
+                                <path d="M115 166 Q133 156 149 165" fill="none" stroke="#3E2723" stroke-width="3.4" stroke-linecap="round"/>
+                                <path d="M171 165 Q187 156 205 166" fill="none" stroke="#3E2723" stroke-width="3.4" stroke-linecap="round"/>
+                                <ellipse cx="134" cy="175" rx="11" ry="6.2" fill="#FAF3EA" stroke="#3E2723" stroke-width="2"/>
+                                <circle cx="134" cy="175" r="4.4" fill="#3E2723"/>
+                                <ellipse cx="186" cy="175" rx="11" ry="6.2" fill="#FAF3EA" stroke="#3E2723" stroke-width="2"/>
+                                <circle cx="186" cy="175" r="4.4" fill="#3E2723"/>
+                                <path d="M160 172 L155 202 L166 205" fill="none" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- العمامة -->
+                                <path d="M76 144 C76 82, 116 42, 160 42 C204 42, 244 82, 244 144 C212 132, 108 132, 76 144 Z" fill="#FAF3EA" stroke="#3E2723" stroke-width="3"/>
+                                <path d="M86 112 C130 94, 190 94, 234 112" fill="none" stroke="#5D4037" stroke-width="2.5"/>
+                                <path d="M98 84 C138 68, 182 68, 222 84" fill="none" stroke="#5D4037" stroke-width="2.5"/>
+                                <rect x="78" y="130" width="164" height="22" rx="10" fill="#5D4037" stroke="#3E2723" stroke-width="2.4"/>
+                                <text x="160" y="384" text-anchor="middle" fill="#D4B483" font-size="14" font-family="Amiri, serif" font-weight="bold">الْحَسَنُ بْنُ الْهَيْثَمِ</text>
+                            </svg>
+                        </div>
+                        <div id="exhibit-haytham-artifact" class="historical-photo w-full h-full hidden items-center justify-center bg-[#FAF3EA] p-2">
+                            <svg viewBox="0 0 320 400" class="w-full h-full" role="img" aria-label="تجربة القمرة وانكسار الضوء لابن الهيثم">
+                                <rect width="320" height="400" fill="#F5E6D3"/>
+                                <rect x="22" y="24" width="276" height="352" rx="8" fill="#FAF3EA" stroke="#B8860B" stroke-width="2.5"/>
+                                <text x="160" y="60" text-anchor="middle" fill="#3E2723" font-size="16" font-family="Amiri, serif" font-weight="bold">كِتَابُ المَنَاظِرِ وَالْقُمْرَة</text>
+                                <!-- مصدر الضوء والقمرة -->
+                                <circle cx="66" cy="175" r="22" fill="#C8961E" fill-opacity="0.35" stroke="#B8860B" stroke-width="2"/>
+                                <circle cx="66" cy="175" r="10" fill="#C8961E"/>
+                                <rect x="130" y="105" width="142" height="140" rx="6" fill="#E6D2B5" stroke="#3E2723" stroke-width="2.5"/>
+                                <!-- أشعة الضوء المتقاطعة عبر الثقب -->
+                                <line x1="66" y1="158" x2="130" y2="175" stroke="#C8961E" stroke-width="2.4"/>
+                                <line x1="66" y1="192" x2="130" y2="175" stroke="#C8961E" stroke-width="2.4"/>
+                                <line x1="130" y1="175" x2="256" y2="220" stroke="#5D4037" stroke-width="2.2" stroke-dasharray="4 2"/>
+                                <line x1="130" y1="175" x2="256" y2="130" stroke="#5D4037" stroke-width="2.2" stroke-dasharray="4 2"/>
+                                <path d="M256 130 L250 142 L262 140 Z" fill="#3E2723"/>
+                                <path d="M256 220 L250 208 L262 210 Z" fill="#3E2723"/>
+                                <text x="160" y="285" text-anchor="middle" fill="#3E2723" font-size="14" font-family="Amiri, serif" font-weight="bold">انْعِكَاسُ الضَّوْءِ وَتَكْوِينُ الصُّورَة</text>
+                                <text x="160" y="315" text-anchor="middle" fill="#5D4037" font-size="12" font-family="Cairo, sans-serif">أصل الكاميرا الحديثة • المنهج التجريبي</text>
+                            </svg>
+                        </div>
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bronze-900/95 via-bronze-900/75 to-transparent pt-8 pb-3 px-3 text-center">
+                            <p id="caption-haytham" class="text-[11px] font-bold text-sand-100 leading-snug">
+                                الصورة المعتمدة للعالم الفيزيائي الحسن بن الهيثم
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-center">
+                        <div class="inline-flex items-center gap-2 text-xs font-bold text-bronze-800 bg-sand-50/90 px-3.5 py-1.5 rounded-xl border border-sand-300">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-ochre-700"></i>
+                            <span>354 هـ - 430 هـ (965م - 1040م)</span>
+                        </div>
+                        <p class="text-xs text-bronze-700 mt-1.5 font-semibold">المقر العلمي: البصرة وبغداد والقاهرة</p>
+                    </div>
+                </div>
+
+                <!-- الجانب الأيسر: معلومات العالم وإنجازاته -->
+                <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sand-300 pb-4 mb-5">
+                            <div>
+                                <h2 class="font-serif font-bold text-2xl sm:text-4xl text-bronze-900">الحسن بن الهيثم</h2>
+                                <p class="text-sm sm:text-base font-bold text-ochre-700 mt-1">مؤسس علم البصريات ورائد المنهج التجريبي</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-sand-200 text-bronze-900 text-xs font-extrabold border border-sand-400">
+                                03 • الفيزياء
+                            </span>
+                        </div>
+
+                        <div class="mb-6">
+                            <h3 class="text-sm font-extrabold text-bronze-900 mb-2 flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4 text-ochre-600"></i>
+                                <span>نبذة عن حياته ومكانته:</span>
+                            </h3>
+                            <p class="text-sm sm:text-base text-bronze-800 leading-relaxed">
+                                عالم فيزياء وبصريات فذ نشأ في البصرة وتعلم في بغداد. يُعد أول من أرسى قواعد <strong>المنهج العلمي التجريبي</strong> الحديث القائم على الملاحظة والتجربة والبرهان الرياضي، وصحح نظريات الإغريق القديمة حول الضوء والرؤية.
+                            </p>
+                        </div>
+
+                        <div class="mb-6">
+                            <h3 class="text-sm font-extrabold text-bronze-900 mb-3 flex items-center gap-2">
+                                <i data-lucide="award" class="w-4 h-4 text-ochre-600"></i>
+                                <span>أهم إنجازاته واكتشافاته:</span>
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">1. تصحيح نظرية الإبصار</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">أثبت أن الرؤية تحدث بانعكاس الضوء من الأجسام إلى العين وليس بخروج أشعة من العين.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">2. اختراع القُمرة (الكاميرا)</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">ابتكر الغرفة المظلمة ذات الثقب الصغير لتكوين الصور، وهي أساس صناعة الكاميرا الحديثة.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">3. انعكاس وانكسار الضوء</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">صاغ قوانين انعكاس الضوء وانكساره عبر العدسات والأوساط الشفافة المختلفة.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-sand-50/90 border border-sand-300">
+                                    <h4 class="font-bold text-bronze-900 text-sm mb-1">4. تشريح العين البشرية</h4>
+                                    <p class="text-xs text-bronze-700 leading-relaxed">وصف أجزاء العين بدقة (القرنية، العدسة، الشبكية) ووظيفة كل منها في الرؤية.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-sand-300 flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-extrabold text-bronze-900 ml-1">أشهر مؤلفاته:</span>
+                        <span class="px-3 py-1 rounded-full bg-bronze-900/10 text-bronze-900 text-xs font-bold border border-bronze-900/20">كتاب المناظر</span>
+                        <span class="px-3 py-1 rounded-full bg-bronze-900/10 text-bronze-900 text-xs font-bold border border-bronze-900/20">الشكوك على بطليموس</span>
+                        <span class="px-3 py-1 rounded-full bg-bronze-900/10 text-bronze-900 text-xs font-bold border border-bronze-900/20">رسالة في الضوء</span>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+    </main>
+
+    <!-- قسم الخط الزمني المقارن للعلماء الثلاثة -->
+    <section id="timeline-section" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <!-- التذييل وبطاقة الباحثين والإشراف -->
+    <footer class="bg-bronze-900 text-sand-100 border-t-4 border-ochre-600 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-6 pb-8 border-b border-bronze-700">
+                <div class="text-center lg:text-right">
+                    <div class="flex items-center justify-center lg:justify-start gap-2.5 mb-2">
+                        <i data-lucide="scroll" class="w-6 h-6 text-ochre-500"></i>
+                        <h3 class="font-serif font-bold text-2xl text-sand-50">مشروع رواد العلم في العصر العباسي</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-sand-300">بحث علمي في إنجازات علماء المسلمين في الرياضيات والفلك والفيزياء</p>
+                </div>
+
+                <!-- بطاقة اعتماد الباحثين والأستاذة المشرفة في التذييل -->
+                <div class="bg-bronze-800 border-2 border-ochre-500/80 rounded-2xl px-6 py-4 shadow-lg flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+                    <div class="text-center">
+                        <span class="text-xs font-bold text-ochre-500 block mb-1">إعداد وتقديم الباحثين</span>
+                        <div class="flex items-center justify-center gap-3 text-lg sm:text-xl font-extrabold text-sand-50">
+                            <span>Jalal</span>
+                            <span class="text-ochre-500 font-serif">&amp;</span>
+                            <span>Abderahman</span>
+                        </div>
+                    </div>
+
+                    <div class="hidden sm:block w-px h-10 bg-bronze-600"></div>
+                    <div class="sm:hidden w-full h-px bg-bronze-600"></div>
+
+                    <div class="text-center">
+                        <span class="text-xs font-bold text-ochre-500 block mb-1">تحت إشراف الأستاذة</span>
+                        <span class="font-serif font-bold text-lg sm:text-xl text-sand-50 block">بلمختار ستي</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-sand-400">
+                <p>تم تصميم هذا الموقع التفاعلي خصيصاً لمشروع البحث الدراسي • إعداد Jalal و Abderahman • إشراف الأستاذة بلمختار ستي</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- الكود البرمجي للتفاعل -->
+    <script>
+        // تفعيل الأيقونات
+        lucide.createIcons();
+
+        // التبديل المتحفي بين صورة العالم وصورة مخطوطته/آلته الحقيقية
+        function switchExhibit(scholarId, mode) {
+            const portraitEl = document.getElementById(`exhibit-${scholarId}-portrait`);
+            const artifactEl = document.getElementById(`exhibit-${scholarId}-artifact`);
+            const caption = document.getElementById(`caption-${scholarId}`);
+            const btnPortrait = document.getElementById(`btn-${scholarId}-portrait`);
+            const btnArtifact = document.getElementById(`btn-${scholarId}-artifact`);
+
+            const captions = {
+                khwarizmi: {
+                    portrait: 'الصورة المعتمدة لمحمد بن موسى الخوارزمي',
+                    artifact: 'رسم توضيحي من كتاب المختصر في حساب الجبر والمقابلة'
+                },
+                biruni: {
+                    portrait: 'الصورة المعتمدة للعالم الفلكي أبو الريحان البيروني',
+                    artifact: 'رسم فلكي يوضح حساب محيط الأرض والرصد الفلكي للبيروني'
+                },
+                haytham: {
+                    portrait: 'الصورة المعتمدة للعالم الفيزيائي الحسن بن الهيثم',
+                    artifact: 'رسم يوضح تجربة القمرة وانكسار الضوء من كتاب المناظر'
+                }
+            };
+
+            if (!portraitEl || !artifactEl) return;
+
+            const isPortrait = mode === 'portrait';
+            portraitEl.classList.toggle('hidden', !isPortrait);
+            portraitEl.classList.toggle('flex', isPortrait);
+            artifactEl.classList.toggle('hidden', isPortrait);
+            artifactEl.classList.toggle('flex', !isPortrait);
+
+            if (caption && captions[scholarId]) {
+                caption.textContent = isPortrait ? captions[scholarId].portrait : captions[scholarId].artifact;
+            }
+
+            if (btnPortrait && btnArtifact) {
+                btnPortrait.className = isPortrait
+                    ? 'px-3 py-1 rounded-lg text-xs font-bold bg-bronze-900 text-sand-50 transition-all'
+                    : 'px-3 py-1 rounded-lg text-xs font-bold text-bronze-800 hover:bg-sand-200 transition-all';
+                btnArtifact.className = !isPortrait
+                    ? 'px-3 py-1 rounded-lg text-xs font-bold bg-bronze-900 text-sand-50 transition-all'
+                    : 'px-3 py-1 rounded-lg text-xs font-bold text-bronze-800 hover:bg-sand-200 transition-all';
+            }
+        }
+
+        // تصفية البطاقات حسب التخصص
+        function filterCards(category) {
+            const cards = document.querySelectorAll('.scholar-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-bronze-900 text-sand-50 shadow-sm transition-all';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sand-100 text-bronze-800 hover:bg-sand-200 border border-sand-300 transition-all';
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // تبديل وضع العرض التقديمي
+        function togglePresentationMode() {
+            document.body.classList.toggle('presentation-mode');
+            const banner = document.getElementById('presentation-banner');
+            banner.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
